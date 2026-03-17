@@ -1312,10 +1312,12 @@ def check_main_evennia_dependencies():
             print(ERROR_NODJANGO)
             return False
         else:
-            django_version = ".".join(str(num) for num in django.VERSION if isinstance(num, int))
-            # only the main version (1.5, not 1.5.4.0)
-            django_version = ".".join(django_version.split(".")[:2])
-            django_curr = LooseVersion(django_version)
+            django_version_full = ".".join(
+                str(num) for num in django.VERSION if isinstance(num, int)
+            )
+            # only the main version (1.5, not 1.5.4.0) in user-facing output
+            django_version = ".".join(django_version_full.split(".")[:2])
+            django_curr = LooseVersion(django_version_full)
             django_min = LooseVersion(DJANGO_MIN)
             django_max = LooseVersion(DJANGO_MAX_TESTED)
 
